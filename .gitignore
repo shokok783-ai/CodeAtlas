@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build output
+dist/
+out/
+src-tauri/target/
+src-tauri/gen/
+*.tsbuildinfo
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.local
+
+# Logs and coverage
+*.log
+npm-debug.log*
+coverage/
+.vitest/
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Generated icons are reproducible via `npm run postinstall`.
+src-tauri/icons/
+public/favicon.png
+
+# Test fixtures deliberately contain a fake .env and a node_modules directory.
+!src-tauri/tests/fixtures/**/.env
+!src-tauri/tests/fixtures/**/node_modules/**

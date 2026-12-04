@@ -1,0 +1,7 @@
+{
+  // Fixture tsconfig with a JSONC comment and one path alias.
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": { "@app/*": ["src/*"] }
+  }
+}
