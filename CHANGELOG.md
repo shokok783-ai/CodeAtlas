@@ -100,3 +100,4 @@ Executed on Windows 11 Home with Node 24.21.0, npm 11.19.0 and Rust 1.100.0:
 - Performance: representative 400-node projection measured at 1.18 ms in Node; budget < 1000 ms. Browser FPS not measured.
 - Not verified: installer packaging, cross-platform CI, live desktop-window scan/analysis roundtrip.
 - GitHub publication status: the authenticated account was verified, but repository creation returned `403 Resource not accessible by personal access token`; no repository was created and no push was performed. Manual action is required.
+- Local initial commit prepared on `main`: `18070a37ed676e2bf8ef6cdead56adab64671f29` (86 reviewed text files, no binaries). The working tree was clean before this documentation follow-up.
