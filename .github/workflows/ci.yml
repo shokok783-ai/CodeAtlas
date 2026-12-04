@@ -1,5 +1,3 @@
-# Proposal/template only — this workflow has not been validated in the development environment.
-# Adjust paths and scripts after the scaffold lands, then verify on both runners before treating it as a required check.
 name: CI
 
 on:
@@ -36,8 +34,17 @@ jobs:
         os: [ubuntu-latest, windows-latest]
     steps:
       - uses: actions/checkout@v4
+      - name: Install Tauri Linux system dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: src-tauri
+      # Icons are generated locally by npm install and intentionally not tracked.
+      # tauri-build needs icon.ico on Windows even for `cargo test`.
+      - name: Generate Tauri icons
+        run: node scripts/generate-icons.mjs
       - run: cargo test --manifest-path src-tauri/Cargo.toml
