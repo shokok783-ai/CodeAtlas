@@ -391,7 +391,9 @@ mod tests {
 
         let via_dotdot = nested.join("..").join("..");
         let result = scan(&via_dotdot, &ScanOptions::default()).expect("scan");
-        assert_eq!(Path::new(&result.root), repo.path);
+        // Windows CI temp paths may use 8.3 short names; compare canonical forms.
+        let expected = canonicalize(&repo.path).expect("canonical temp path");
+        assert_eq!(Path::new(&result.root), expected);
 
         assert!(scan(
             &repo.path.join("does-not-exist"),
